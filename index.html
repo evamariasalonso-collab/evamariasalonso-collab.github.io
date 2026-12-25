@@ -102,7 +102,7 @@ footer .ct{margin-top:14px;gap:0;font-size:16px}footer .ct dt{color:#d3b7c6}foot
 #it .cj{margin:28px 0 4px 62px}.list .cj{align-self:center;justify-self:center;width:100%;margin-block:14px}#cjw{margin-top:28px}
 @media(max-width:560px){#it .cj{margin-left:46px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
+.mas{grid-column:1/-1;text-align:center;padding:8px 0}.mas p{margin:0 0 10px}.mas button{background:var(--on);color:var(--onink);border-color:var(--on);font-weight:600;padding:12px 28px}#list h3:focus{outline:none}</style></head><body>
 <header><div class="in"><h1>Tu guía para <span class="tz">emprender el vuelo<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10C60 3 120 3 170 7s80 5 127-2M40 14c70-5 150-5 215-2"/></svg></span></h1>
 <p>Los recursos públicos y privados de Córdoba y su provincia para poner en marcha tu negocio, reunidos en un <span class="rot">solo lugar</span>.</p>
 <nav class="jump" aria-label="Apartados"><button data-j="paso">Paso a paso</button><button data-j="recursos">Buscar recursos</button><button data-j="estado">Webs oficiales</button><button data-j="contacto">Contacto</button><button id="inst" hidden>Instalar en mi móvil</button></nav><p id="ayi" role="status" hidden></p></div></header>
@@ -253,7 +253,10 @@ $('gob').innerHTML=GOB.map(([t,l])=>`<h3>${t}</h3><ul>${l.map(([n,d,u])=>`<li><a
 const prog=()=>{document.querySelectorAll('[data-p]').forEach(x=>{const y=D.includes(+x.dataset.p);x.checked=y;x.closest('details').classList.toggle('done',y);x.closest('details').querySelector('.num').textContent=y?'✓':+x.dataset.p+1});$('prog').textContent=`${D.length} de ${IT.length} pasos terminados`};prog();
 $('it').addEventListener('change',ev=>{const p=+ev.target.dataset.p;D=ev.target.checked?[...D,p]:D.filter(x=>x!=p);try{localStorage.setItem(KP,JSON.stringify(D))}catch(x){}prog()});
 const webs=q=>{const ws=nz(q).split(/[^a-z0-9ñ@]+/).filter(w=>w.length>2&&!stop.has(w));return ws.length?GOB.flatMap(g=>g[1]).filter(w=>ws.every(x=>nz(w[0]).split(/[^a-z0-9ñ@]+/).includes(x))):[]};
+// la lista se muestra de 10 en 10; al cambiar la búsqueda o los filtros vuelve a empezar
+let M=10,LK='';
 function draw(){
+ const ky=JSON.stringify(S);if(ky!=LK){M=10;LK=ky}
  const pass=r=>(!S.fav||F.includes(r.id))&&(!S.own||r.o==S.own)&&(!S.zone||r.z==S.zone||r.z=='Toda la provincia')&&(!S.who||r.w.includes(S.who))&&(!S.c.length||S.c.some(c=>r.c.includes(c)));
  const act=S.fav||S.own||S.zone||S.who||S.c.length;let {L,ex}=find(R.filter(pass),S.q),msg='';
  if(S.q.trim()&&(!L.length||!ex)&&act){const o=find(R,S.q);if(o.L.length&&(o.ex||!L.length)){L=o.L;ex=o.ex;msg='Con los filtros elegidos no hay coincidencias. Te mostramos los resultados de todo el directorio.'}}
@@ -262,7 +265,7 @@ function draw(){
  if(S.zone&&!S.q.trim())L.sort((a,b)=>(b.z==S.zone)-(a.z==S.zone));
  const gw=webs(S.q);$('web').innerHTML=gw.length?'<b>Webs oficiales:</b> '+gw.map(w=>lk(w[0],w[2])).join(' · '):'';
  if(gw.length&&msg.startsWith('No encontramos'))msg='Arriba tienes la web oficial. Estos servicios generales también pueden orientarte.';
- $('msg').textContent=msg;const cj=!S.fav&&!S.q.trim();$('list').innerHTML=L.map((r,i)=>card(r)+(cj&&i<L.length-1?tip(CL[i],i%2):'')).join('');
+ $('msg').textContent=msg;const cj=!S.fav&&!S.q.trim();const V=L.slice(0,M),q=L.length-V.length;$('list').innerHTML=V.map((r,i)=>card(r)+(cj&&i<V.length-1?tip(CL[i],i%2):'')).join('')+(q?`<div class="mas"><p>Viendo ${V.length} de ${L.length} recursos</p><button id="mas">Ver ${Math.min(10,q)} más</button></div>`:'');
  if(!L.length)$('list').innerHTML=`<p class="empty" style="grid-column:1/-1">${S.fav&&!F.length?'Aún no has guardado ningún recurso. Pulsa «Guardar» en una ficha para tenerla aquí.':'No hay recursos con estos criterios. Prueba a quitar algún filtro.'}</p>`;
  $('n').textContent=L.length==1?'1 recurso':L.length+' recursos';$('live').textContent=S.q.trim()?$('n').textContent+'. Pulsa Buscar para verlos.':'';
  for(const i of['q','own','zone','who'])if($(i).value!==S[i])$(i).value=S[i];
@@ -280,7 +283,8 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('button')
  else if(d.f){F=F.includes(d.f)?F.filter(x=>x!=d.f):[...F,d.f];try{localStorage.setItem(K,JSON.stringify(F))}catch(e){}draw();document.querySelector(`[data-f="${d.f}"]`)?.focus()}
  else if(d.y){const r=R.find(x=>x.id==d.y);try{await navigator.clipboard.writeText([r.n,r.d,r.s,r.a,r.t,r.m,r.x,r.u].filter(Boolean).join('\n'));b.textContent='Copiada'}catch(e){b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent='Copiar ficha',1800)}
  else if(b.id=='fav'){S.fav=!S.fav;draw()}
- else if(b.id=='clr'){S={q:'',own:'',zone:'',who:'',c:[],fav:false};draw()}
+ else if(b.id=='mas'){const n=M;M+=10;draw();const h=document.querySelectorAll('#list article h3')[n];if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+  else if(b.id=='clr'){S={q:'',own:'',zone:'',who:'',c:[],fav:false};draw()}
 });
 draw();
 const h=window.claude?.hot;try{h?.snapshot?.(()=>S)}catch(e){}const go=d=>{if(d&&Array.isArray(d.c)){S={...S,...d};draw()}};
