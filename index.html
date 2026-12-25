@@ -1,73 +1,297 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Eva Maria Alonso</title>
-  <meta name="description" content="Personal website of Eva Maria Alonso">
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #1f2937;
-      --accent: #7c3aed;
-      --surface: #f8fafc;
-    }
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Tu guía para emprender el vuelo</title>
 
-    * { box-sizing: border-box; }
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Recursos públicos y privados para emprender en Córdoba y su provincia: pasos, ayudas, espacios y asesoramiento."><meta name="theme-color" content="#3c2033">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-180.png">
+<meta name="apple-mobile-web-app-title" content="Guía emprender"><meta property="og:title" content="Tu guía para emprender el vuelo"><meta property="og:description" content="Recursos públicos y privados para emprender en Córdoba y su provincia: pasos, ayudas, espacios y asesoramiento."><meta property="og:url" content="https://guia-emprender-el-vuelo.netlify.app/"><meta property="og:image" content="https://guia-emprender-el-vuelo.netlify.app/icono-512.png">
+<style>@font-face{font-family:Caveat;font-weight:700;font-display:swap;src:url(fuentes/caveat-700.woff2)}@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fuentes/figtree-400.woff2)}@font-face{font-family:Figtree;font-weight:500;font-display:swap;src:url(fuentes/figtree-500.woff2)}@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fuentes/figtree-600.woff2)}@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(fuentes/figtree-700.woff2)}@font-face{font-family:Fraunces;font-weight:500;font-display:swap;src:url(fuentes/fraunces-500.woff2)}@font-face{font-family:Fraunces;font-weight:600;font-display:swap;src:url(fuentes/fraunces-600.woff2)}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at top left, #ede9fe 0, transparent 35%),
-        var(--surface);
-    }
+:root{color-scheme:light dark;--bg:light-dark(#f6ecf0,#1d0e18);--card:light-dark(#fff,#2e1927);--ink:light-dark(#2b1523,#f6ecf0);--soft:light-dark(#6b4a5e,#d3b7c6);--line:light-dark(#e4c9d4,#553546);--deep:#3c2033;--pink:#f0a6bc;--link:light-dark(#8a2b55,#f0a6bc);--on:light-dark(#3c2033,#f0a6bc);--onink:light-dark(#f6ecf0,#2b1523)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,Calibri,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05}h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:20px}
+p{margin:0}a{color:var(--link);overflow-wrap:anywhere}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:var(--deep);color:#f6ecf0;position:relative;isolation:isolate;overflow:hidden}
+header .in{width:100%;margin-bottom:0;padding-block:clamp(40px,6vw,76px)}
+header p{max-width:56ch;margin-top:14px;font-size:17px}
+button,select,input{font:inherit;color:inherit}
+button,select,input[type=search]{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px;padding:0;list-style:none}
+.steps button{width:100%;height:100%;text-align:left;padding:16px;display:flex;flex-direction:column;gap:6px}
+.steps b{font:600 18px/1.2 Fraunces,Georgia,serif}.steps span{font-size:14px;color:var(--soft)}
+section{padding-block:clamp(28px,4vw,48px)}
+.tools{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-top:20px}
+.tools label{font-size:14px;font-weight:600;display:grid;gap:4px}
+#sf{display:grid;gap:4px;align-content:start}#sf div{display:flex;gap:8px}#go{flex:none;background:var(--on);color:var(--onink);border-color:var(--on);font-weight:600}#live{font-size:14px;color:var(--soft)}#msg{margin-bottom:14px;padding:12px 16px;border-radius:10px;background:var(--card);border:1px solid var(--line)}#msg:empty{display:none}
+.tools input,.tools select{width:100%;font-size:16px;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{border-radius:22px}
+[aria-pressed=true]{background:var(--on)!important;color:var(--onink)!important;border-color:var(--on)!important}
+.steps [aria-pressed=true] span{color:inherit}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:20px 0 14px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+article{color-scheme:light;background:#fbd5e0;color:#2b1523;border:2px solid #f0a6bc;--soft:#5a3549;--link:#7a1f47;--line:#e08aa6}article .st{background:#fff}article .tags span:not(.pub,.pri){background:#fdeaf0}article .tags .pri{background:#fff;border-color:#3c2033}
+#n{background:#f0a6bc;color:#2b1523;font-weight:700;font-size:18px;padding:8px 16px;border-radius:10px}
+.act .map{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#2b1523;text-decoration:none}.map svg{width:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.jump button{background:#2b1523b3;border-color:#f0a6bc;color:#f6ecf0;font-weight:600}
+.lead{margin-top:10px;max-width:64ch;color:var(--soft)}#prog{margin-top:14px;font-weight:600}
+#it{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}#it details{background:var(--card);border:1px solid var(--line);border-radius:12px}
+#it summary{cursor:pointer;min-height:56px;padding:12px 16px;display:flex;align-items:center;gap:14px;list-style:none;font:600 18px/1.25 Fraunces,Georgia,serif}#it summary::-webkit-details-marker{display:none}
+#it summary::after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px)}#it [open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+.num{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#f0a6bc;color:#2b1523;font:700 15px Figtree,Calibri,sans-serif}.done .num{background:var(--on);color:var(--onink)}
+.body{padding:0 16px 18px 62px;display:grid;gap:12px;max-width:80ch}.body ul{margin:0;padding-left:18px;display:grid;gap:6px}.body .ojo{padding:10px 14px;border-radius:8px;background:#fbd5e0;color:#2b1523}
+.links{display:flex;flex-wrap:wrap;gap:8px}.links a,.links button{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}.links button{background:var(--on);color:var(--onink);border-color:var(--on);font-weight:600}
+.body label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}.body input{width:22px;height:22px;accent-color:#c4577e}
+#gob h3{margin:24px 0 10px}#gob ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}#gob li{display:grid}#gob a{display:grid;gap:4px;align-content:start;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none}#gob a b{color:var(--link);text-decoration:underline;text-underline-offset:3px}#gob span{font-size:15px;color:var(--soft)}
+#gob .dom{color:var(--link);font-size:14px;overflow-wrap:anywhere}
+#web{margin-bottom:14px}#web:empty{display:none}
+@media(max-width:560px){.body{padding-left:16px}}
+.top{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}
+.top button{flex:none;width:44px;padding:0;display:grid;place-items:center}.top button{flex:none;width:auto;display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:0 12px 0 10px}
 
-    main {
-      width: min(42rem, calc(100% - 3rem));
-      padding: 3rem;
-      border: 1px solid #e2e8f0;
-      border-radius: 1.25rem;
-      background: rgba(255, 255, 255, 0.92);
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
-    }
+.top svg{flex:none;width:18px;fill:none;stroke:currentColor;stroke-width:2}[aria-pressed=true] svg{fill:currentColor}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.tags span{border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.tags .pub{background:var(--deep);color:#f6ecf0;border-color:var(--deep)}.tags .pri{background:var(--pink);color:#2b1523;border-color:var(--pink)}
+.st{font-size:15px;font-weight:600;padding:8px 12px;border-radius:8px;background:var(--bg)}
+dl{margin:0;display:grid;gap:4px;font-size:15px}dl div{display:grid;grid-template-columns:82px 1fr;gap:8px}dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--soft)}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;align-items:center}
+.act a.go{min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:10px;background:var(--on);color:var(--onink);text-decoration:none;font-weight:600}
+.empty{padding:32px;text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:14px}
+footer{background:var(--deep);color:#f6ecf0;padding-block:36px}footer a{color:var(--pink)}footer .in{display:grid;grid-template-columns:1fr 1fr;gap:28px}footer p+p{margin-top:10px}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:last-child{grid-column:1/-1}.tools{grid-template-columns:1fr 1fr}#sf{grid-column:1/-1}}
+@media(max-width:560px){.tools,footer .in,.steps{grid-template-columns:minmax(0,1fr)}.steps button{padding:12px 16px}}
 
-    h1 {
-      margin: 0 0 0.75rem;
-      font-size: clamp(2.25rem, 8vw, 4.5rem);
-      line-height: 0.95;
-    }
-
-    p {
-      margin: 0 0 1.5rem;
-      max-width: 36rem;
-      color: #64748b;
-      font-size: 1.125rem;
-      line-height: 1.7;
-    }
-
-    a {
-      display: inline-block;
-      padding: 0.75rem 1rem;
-      border-radius: 999px;
-      color: white;
-      background: var(--accent);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    a:hover { background: #6d28d9; }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>Eva Maria Alonso</h1>
-    <p>Welcome to my personal website.</p>
-    <a href="https://github.com/evamariasalonso-collab">Visit my GitHub</a>
-  </main>
-</body>
-</html>
+:root{--hl:light-dark(#f7b9cb,#8f3d60)}
+mark{color:inherit;background:linear-gradient(100deg,transparent 1%,var(--hl) 3%,var(--hl) 97%,transparent 99%) 0 88%/100% 46% no-repeat;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rot{box-shadow:inset 0 -2px #f0a6bc}
+.tz{position:relative;display:inline-block}.tz svg{position:absolute;inset:auto 0 -.2em;width:100%;height:.28em;z-index:0;overflow:visible;fill:none;stroke:#f0a6bc;stroke-width:3;stroke-linecap:round}
+.mano{font:700 24px/1.1 Caveat,"Segoe Print",cursive;color:var(--link)}.fl{width:58px;height:42px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.guia{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between;margin-top:14px}.guia #prog{margin:0}.guia .mano{display:flex;align-items:flex-start;gap:8px;margin-right:8px}
+.arriba{display:flex;align-items:flex-end;gap:8px;margin:6px 0 0 28px}
+.ar{width:18px;height:18px;margin-left:8px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s;vertical-align:-4px}a:hover>.ar,button:hover>.ar,a:hover .dom .ar{transform:translateX(4px)}
+.steps{gap:26px;margin-top:26px}.steps li{position:relative}
+.steps button{border:0;border-radius:2px 2px 16px 2px;padding:26px 16px 18px;color:#2b1523;background:var(--p);box-shadow:0 8px 14px -8px #2b152380;transform:rotate(var(--g));transition:transform .2s;position:relative}
+.steps button::before{content:"";position:absolute;top:-9px;left:50%;width:62px;height:19px;margin-left:-31px;background:#fff9;border:1px solid #2b152314;transform:rotate(-3deg)}
+.steps button:hover{transform:rotate(0) translateY(-3px)}.steps span{color:#5a3549}
+.steps li:nth-child(1){--p:#fbd5e0;--g:-1.6deg}.steps li:nth-child(2){--p:#f5e3d0;--g:1.3deg}.steps li:nth-child(3){--p:#f0a6bc;--g:-1deg}.steps li:nth-child(4){--p:#fde8ee;--g:1.7deg}.steps li:nth-child(5){--p:#ecd2de;--g:-1.4deg}.steps li:nth-child(3) [aria-pressed=false] span{color:#3c2033}
+.steps svg{position:absolute;right:-25px;top:42%;width:24px;height:24px;z-index:1;fill:none;stroke:var(--link);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.steps li:last-child svg{display:none}
+#it{gap:30px}#it>li{position:relative}#it>li+li::before{content:"";position:absolute;left:21px;top:-27px;width:22px;height:24px;background:var(--link);-webkit-mask:var(--ab) center/contain no-repeat;mask:var(--ab) center/contain no-repeat;--ab:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2c-2 6 2 12 0 19M5 14l7 8 6-8'/%3E%3C/svg%3E")}
+.body .ojo{justify-self:start;max-width:52ch;margin:8px 0;padding:18px 18px 16px;border-radius:2px 2px 16px 2px;background:#f5e3d0;box-shadow:0 8px 14px -8px #2b152380;transform:rotate(-.7deg)}.body .ojo b{font:700 24px/1 Caveat,"Segoe Print",cursive;display:block;color:#8a2b55}
+article{--hl:#f7a9c0}article .st{padding:4px 0;background:none}
+.pos{background:#f5e3d0;color:#2b1523;padding:24px;border-radius:2px 2px 20px 2px;transform:rotate(-.6deg);align-self:start}
+@media(max-width:960px){.steps svg{display:none}}@media(max-width:560px){.steps{gap:20px}.steps button{padding:22px 16px 14px}.arriba{margin-left:8px}.mano{font-size:22px}}
+li mark,.st mark{background-size:100% 82%;background-position:0 60%}.tools{align-items:start}.body .ojo b{margin-bottom:6px}
+.cj{position:relative;max-width:400px;padding:28px 20px 20px;border-radius:2px 2px 18px 2px;background:#fbe9b7;color:#2b1523;box-shadow:0 8px 14px -8px #2b152380;transform:rotate(-1.4deg)}
+.cj::before{content:"";position:absolute;top:-9px;left:50%;width:62px;height:19px;margin-left:-31px;background:#f0a6bccc;transform:rotate(-3deg)}
+.cj b{display:block;margin-bottom:6px;font:700 27px/1.05 Caveat,"Segoe Print",cursive;color:#7a1f47}
+footer .ct{margin-top:14px;gap:0;font-size:16px}footer .ct dt{color:#d3b7c6}footer .ct div{align-items:center}footer .ct a{display:inline-block;padding:8px 0}
+#inst{background:#f0a6bc;color:#2b1523}#ayi{padding:12px 16px;border-radius:10px;background:#f5e3d0;color:#2b1523}
+.cj.alt{background:#f5e3d0;transform:rotate(1.2deg)}
+#it .cj{margin:28px 0 4px 62px}.list .cj{align-self:center;justify-self:center;width:100%;margin-block:14px}#cjw{margin-top:28px}
+@media(max-width:560px){#it .cj{margin-left:46px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="in"><h1>Tu guía para <span class="tz">emprender el vuelo<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10C60 3 120 3 170 7s80 5 127-2M40 14c70-5 150-5 215-2"/></svg></span></h1>
+<p>Los recursos públicos y privados de Córdoba y su provincia para poner en marcha tu negocio, reunidos en un <span class="rot">solo lugar</span>.</p>
+<nav class="jump" aria-label="Apartados"><button data-j="paso">Paso a paso</button><button data-j="recursos">Buscar recursos</button><button data-j="estado">Webs oficiales</button><button data-j="contacto">Contacto</button><button id="inst" hidden>Instalar en mi móvil</button></nav><p id="ayi" role="status" hidden></p></div></header>
+<main>
+<section class="in" style="padding-bottom:0"><h2>¿En qué <mark>punto</mark> estás?</h2><ol class="steps" id="steps"></ol></section>
+<section class="in" id="paso" style="padding-bottom:0"><h2>Emprende <mark>paso a paso</mark></h2><p class="lead">De la idea a las primeras declaraciones. Abre cada paso, consulta la fuente oficial y márcalo cuando lo termines.</p><div class="guia"><p id="prog" role="status"></p><p class="mano">Empieza por aquí<svg class="fl " viewBox="0 0 70 50" aria-hidden="true"><path d="M4 8c26-6 48 4 50 32M44 30l10 11 9-12"/></svg></p></div><ol id="it"></ol></section>
+<section class="in" id="recursos"><h2>Encuentra <mark>tu recurso</mark></h2>
+<div class="tools"><form id="sf" role="search"><label for="q">Buscar</label><div><input id="q" type="search" enterkeyhint="search" placeholder="Municipio, entidad, ayuda…" autocomplete="off"><button id="go">Buscar</button></div><p class="mano arriba"><svg class="fl " viewBox="0 0 70 50" aria-hidden="true"><path d="M62 44C34 46 14 34 14 8M4 18L14 6l10 11"/></svg>Prueba con «autónomos» o con tu municipio</p><p id="live" aria-hidden="true"></p></form>
+<label for="own">Titularidad<select id="own"><option value="">Todas</option><option>Público</option><option>Privado</option></select></label>
+<label for="zone">Zona<select id="zone"></select></label>
+<label for="who">Perfil<select id="who"></select></label></div>
+<div class="chips" id="cats"></div>
+<div class="bar" id="res"><p id="n" role="status" aria-live="polite"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="fav" aria-pressed="false">Mis guardados</button><button id="clr">Quitar filtros</button></div></div>
+<p id="web"></p><p id="msg"></p><div class="list" id="list"></div></section>
+<section class="in" id="estado" style="padding-top:0"><h2><mark>Webs oficiales</mark></h2><p class="lead">Portales del Estado y de la Junta de Andalucía para tramitar, financiar y proteger tu negocio.</p><aside class="cj" id="cjw" aria-label="Consejo"><b>Mira bien la dirección</b><p>Antes de facilitar tus datos o pagar, comprueba que estás en la web oficial y no en una que se le parece.</p></aside><div id="gob"></div></section></main>
+<footer><div class="in"><div class="pos"><h3>Antes de acudir o solicitar</h3><p style="margin-top:10px">Información recopilada el 23 de diciembre de 2026. Cada ficha enlaza a la web del organismo o de la entidad responsable. Solo se incluyen ayudas con plazo abierto en esa fecha. Los plazos, las cuantías y los teléfonos pueden cambiar: confírmalos siempre en la fuente enlazada en cada ficha.</p><p>Guía informativa e independiente. No es una web oficial ni sustituye el asesoramiento jurídico o fiscal.</p></div>
+<div id="contacto"><h3>Eva María Sánchez Alonso</h3><p style="margin-top:10px">Emprendiendo el vuelo<br>Formadora y mentora en IA, transformación digital y emprendimiento</p><dl class="ct"><div><dt>Web</dt><dd><a href="https://evamaria-sanchez-docente.netlify.app" target="_blank" rel="noopener">evamaria-sanchez-docente.netlify.app</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/evamar%C3%ADasanchezalonso" target="_blank" rel="noopener">Eva María Sánchez Alonso</a></dd></div><div><dt>Correo</dt><dd><a href="mailto:evamarias.alonso@hotmail.com">evamarias.alonso@hotmail.com</a></dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/emprendiendoelvuelo23" target="_blank" rel="noopener">@emprendiendoelvuelo23</a></dd></div></dl></div></div></footer>
+<script>{
+const $=i=>document.getElementById(i),P='Público',V='Privado';
+const J='https://www.juntadeandalucia.es/organismos/',G=J+'agriculturapescaaguaydesarrollorural/areas/desarrollo-rural/grupos-desarrollo-rural/paginas/gdr-cordoba-',A=J+'empleoempresaytrabajoautonomo/areas/trabajo-autonomo/fomento-trabajo-autonomo/paginas/',C='https://www.andaluciaemprende.es/CADE/';
+const cats={ase:'Asesoramiento',tra:'Trámites y alta',ayu:'Ayudas y subvenciones',fin:'Financiación',esp:'Espacios de trabajo',men:'Formación y mentoría',red:'Redes y asociaciones'};
+const zones=['Córdoba capital','Toda la provincia','Alto Guadiato','Campiña Sur','Guadajoz y Campiña Este','Medio Guadalquivir','Los Pedroches','Sierra Morena','Subbética'];
+const whos=['Mujeres','Jóvenes','Personas desempleadas','Medio rural','Base tecnológica','Economía social'];
+const steps=[['Tengo una idea','Contrasta su viabilidad con asesoramiento',['ase']],['Quiero darme de alta','Forma jurídica, trámites y cuota',['tra']],['Necesito dinero','Ayudas, cuota reducida y pago único',['ayu','fin']],['Busco un espacio','Viveros, incubadoras y coworking',['esp']],['Quiero crecer','Formación, mentoría y contactos',['men','red']]];
+const cade=(id,n,z,d,t,u,i,m,s)=>({id,n:'CADE '+n,o:P,c:['ase','tra','esp'],z,w:[],d:'Centro Andaluz de Emprendimiento de la Junta de Andalucía. Asesoramiento gratuito, presencial o telemático, para crear y consolidar empresas.'+(i?' Zona de influencia: '+i+'.':''),a:d,t,m:m&&m+'@andaluciaemprende.es',u,s});
+const gdr=(id,n,z,a,t,m,s,d,x)=>({id,n:'GDR '+n,o:V,c:['ase','ayu'],z,w:['Medio rural'],d:'Asociación comarcal que orienta proyectos y gestiona ayudas LEADER de desarrollo rural, con fondos públicos. '+d,a,t,m,u:G+s+'-2023-2027.html',x,s:'Ayudas LEADER abiertas hasta el 31 de diciembre de 2028'});
+const AT='https://sede.agenciatributaria.gob.es/',SS='https://portal.seg-social.gob.es/wps/portal/importass/importass/Colectivos/Trabajo+Autonomo/guia',PY='https://plataformapyme.es/es-es/Paginas/default.aspx',PAE='https://paeelectronico.es/',PU='https://www.sepe.es/HomeSepe/autonomos/capitaliza-tu-prestacion.html';
+// itinerario: título, puntos, aviso, enlaces oficiales, categoría del directorio
+const IT=[
+['Define tu idea y valora si encaja contigo',['Concreta qué ofreces, a quién y qué problema resuelves.','Habla con posibles clientes antes de invertir.','Pide cita en tu CADE o en el IMDEEC.'],'',[['Herramientas de la Plataforma PYME','https://plataformapyme.es/es-es/herramientas-digitales/Paginas/default.aspx']],'ase'],
+['Prepara el plan de empresa',['Estudia el mercado, la competencia y los precios.','Calcula la inversión inicial, los gastos fijos y las ventas necesarias para cubrirlos.','Prevé un margen para los primeros meses sin ingresos suficientes.'],'',[['Herramientas de la Plataforma PYME','https://plataformapyme.es/es-es/herramientas-digitales/Paginas/default.aspx']],'men'],
+['Elige la forma jurídica',['Persona autónoma: sin capital mínimo y con trámites sencillos. Como regla general, respondes de las deudas con tu patrimonio.','Sociedad limitada: capital mínimo de 1 €. Mientras no alcance 3.000 €, hay reglas especiales de reserva y de responsabilidad de los socios en caso de liquidación.','Cooperativa andaluza de primer grado: al menos dos personas socias comunes. Se inscribe en el Registro de Cooperativas de Andalucía.'],'La elección afecta a tu responsabilidad, a los impuestos y a la cotización. Consúltala con un servicio de asesoramiento.',[['Ley de Sociedades de Capital','https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544'],['Comparar formas jurídicas','https://plataformapyme.es/es-es/AppWeb/Paginas/FormasJuridicasA.aspx'],['Ley de Cooperativas Andaluzas','https://www.boe.es/buscar/act.php?id=BOE-A-2012-877']],'ase'],
+['Busca financiación y ayudas antes de darte de alta',['Compara tus ahorros, los microcréditos, los préstamos y las subvenciones.','Lee en cada convocatoria si exige solicitar la ayuda antes o después del alta.','Si cobras la prestación contributiva por desempleo, valora el pago único.'],'El pago único se solicita antes del alta como autónomo. Si ya constas de alta en esa fecha, lo deniegan. Deben quedarte al menos tres mensualidades por cobrar.',[['Pago único, SEPE',PU],['Buscador estatal de subvenciones','https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias'],['Trámites y ayudas de la Junta','https://www.juntadeandalucia.es/servicios/sede/tramites/procedimientos.html']],'ayu'],
+['Protege el nombre y, si es sociedad, constitúyela',['Comprueba si tu marca o nombre comercial ya está registrado.','Si creas una sociedad, pide el certificado de denominación en el Registro Mercantil Central. Caduca a los tres meses.','Firma la escritura ante notario e inscribe la sociedad en el Registro Mercantil. Con CIRCE, gran parte se tramita por internet.'],'',[['Marcas, OEPM','https://www.oepm.es/es/'],['Denominación social, RMC','https://www.rmc.es/'],['CIRCE',PAE]],'tra'],
+['Date de alta en Hacienda',['Consigue antes Cl@ve o un certificado digital.','Presenta la declaración censal, modelo 036, antes de iniciar la actividad.','Indica en ella tu actividad, el lugar donde la ejerces y tus regímenes de IVA e IRPF.'],'El modelo 037 ya no existe: se suprimió en febrero de 2025.',[['Modelo 036, Agencia Tributaria',AT+'Sede/procedimientos/G322.shtml'],['Registro en Cl@ve','https://clave.gob.es/']],'tra'],
+['Date de alta en la Seguridad Social',['Tramita el alta como autónomo en Importass antes de empezar. Puedes hacerlo con hasta 60 días de antelación.','Elige la mutua y la base de cotización según tu previsión de rendimientos netos. Después se regulariza con los ingresos reales.','Solicita en ese momento la cuota reducida de 80 € al mes si cumples los requisitos.'],'Si comunicas el alta una vez iniciada la actividad, se considera fuera de plazo.',[['Guía de trabajo autónomo, Importass',SS]],'tra'],
+['Prepara el local y los permisos',['Antes de alquilar o hacer obras, confirma en tu ayuntamiento que la actividad está permitida en ese local.','Según la actividad, necesitarás una declaración responsable, una licencia u otra autorización.','Si trabajas desde casa o en un vivero, pregunta igualmente qué te corresponde.'],'En Córdoba capital lo gestiona la Gerencia Municipal de Urbanismo. En los demás municipios, su ayuntamiento.',[['Trámites de urbanismo, Ayuntamiento de Córdoba','https://www.cordoba.es/sede/tramites/catalogo/urbanismo-vivienda-mantenimiento-urbano']],'esp'],
+['Cumple tus primeras obligaciones',['IVA (modelo 303) y pago fraccionado del IRPF (modelo 130), si te corresponden: del 1 al 20 de abril, julio y octubre, y del 1 al 30 de enero.','Emite facturas y conserva las de tus gastos.','Factura electrónica entre empresas y profesionales: obligatoria desde el 6 de octubre de 2027 si facturas más de 8 millones de euros, y desde el 6 de octubre de 2028 para el resto.'],'Los programas de facturación deberán estar adaptados antes del 6 de octubre de 2028. El plazo se amplió en noviembre de 2026.',[['Calendario de la factura electrónica',AT+'Sede/iva/factura-electronica/calendario-implantacion.html'],['Plazos del IVA',AT+'Sede/iva/presentar-declaracion-iva-modelo-303/plazo-presentacion-modelo-303.html'],['Modelo 130',AT+'Sede/procedimientos/G601.shtml']],'red']];
+// consejos en post-its: CP tras cada paso (0 = primero), CL tras cada ficha del directorio
+const tip=(c,alt)=>c?`<aside class="cj${alt?' alt':''}" aria-label="Consejo"><b>${c[0]}</b><p>${c[1]}</p></aside>`:'';
+const CP={0:['Escucha antes de invertir','Cuéntale tu idea a cinco personas que podrían comprarte. Pregunta mucho y toma nota de lo que te digan.'],2:['Separa tu dinero','Usa una cuenta solo para el negocio desde el primer día. Verás con claridad lo que entra y lo que sale.'],4:['Guárdalo todo','Crea una carpeta para altas, contratos, facturas y justificantes. Te ahorrará tiempo cuando pidas una ayuda.'],6:['Aparta los impuestos','Cada vez que cobres, reserva el IVA y una parte para el IRPF. Así el trimestre no te pillará por sorpresa.'],8:['Vuela a tu ritmo','No hace falta resolverlo todo hoy. Cada paso terminado ya es camino recorrido.']};
+const CL={4:['Lleva tus dudas escritas','Antes de una cita, apunta tus tres preguntas principales y un resumen breve de tu proyecto.'],13:['Empieza en pequeño','Prueba con una versión sencilla de tu servicio o producto y mejórala con lo que te cuenten tus primeros clientes.'],24:['Ponle precio a tu tiempo','Suma horas, materiales, cuota e impuestos antes de fijar tu tarifa. Tu trabajo también es un coste.'],36:['Busca compañeras de camino','Una red de contactos te da ideas, apoyo y clientes. Acércate a una asociación y preséntate.'],48:['Apóyate en la IA','Úsala para ordenar ideas y preparar borradores. Revisa siempre los datos y no compartas información confidencial.']};
+const GOB=[['Estado: identificarte y tramitar',[['Cl@ve','Identidad electrónica para las administraciones públicas','https://clave.gob.es/'],['Certificado digital, FNMT','Certificado electrónico de persona física','https://www.sede.fnmt.gob.es/certificados/persona-fisica'],['Punto de Acceso General','Portal de entrada a los trámites públicos','https://administracion.gob.es/'],['BOE','Leyes, reglamentos y convocatorias oficiales','https://www.boe.es/']]],
+['Estado: crear tu negocio',[['CIRCE','Creación de empresas por internet y Puntos de Atención al Emprendedor',PAE],['Plataforma PYME','Guías y herramientas gratuitas para crear y gestionar una empresa',PY],['Agencia Tributaria','Alta censal, impuestos y facturación',AT],['Importass, Seguridad Social','Alta, cuota y bases de cotización de autónomos',SS],['Registro Mercantil Central','Reserva de la denominación de sociedades','https://www.rmc.es/'],['Oficina Española de Patentes y Marcas','Marcas, nombres comerciales, patentes y diseños','https://www.oepm.es/es/']]],
+['Estado: financiación y ayudas',[['Portal de subvenciones, BDNS','Convocatorias de todas las administraciones, con alertas','https://www.infosubvenciones.es/bdnstrans/es/index'],['ICO','Líneas de financiación a través de entidades bancarias','https://www.ico.es/'],['ENISA','Préstamos participativos para empresas innovadoras','https://www.enisa.es/'],['SEPE, autónomos','Pago único, cese de actividad e incentivos','https://sepe.es/HomeSepe/es/autonomos.htm']]],
+['Estado: crecer y cumplir',[['Acelera pyme','Asesoramiento en digitalización para pymes y autónomos','https://www.acelerapyme.gob.es/'],['ICEX','Apoyo para vender en el exterior','https://www.icex.es/es'],['Agencia Española de Protección de Datos','Obligaciones y guías de protección de datos','https://www.aepd.es/derechos-y-deberes/cumple-tus-deberes/directrices-de-aplicacion/pymes']]],
+['Junta de Andalucía: orientarte y emprender',[['Portal Andaluz del Emprendimiento','Mapa de entidades y servicios de apoyo en Andalucía','https://www.juntadeandalucia.es/emprendimientoandaluz/mapa-de-agentes'],['Andalucía Emprende','Red CADE, asesoramiento y alojamiento de empresas','https://www.andaluciaemprende.es/'],['Constituir una sociedad','Pasos, también para cooperativas','https://www.juntadeandalucia.es/temas/empresas/creacion/constituir-sociedad.html'],['Servicio Andaluz de Empleo, SAE','Demanda de empleo, orientación y autoempleo',J+'sae.html'],['Instituto Andaluz de la Mujer','Igualdad y apoyo a mujeres','https://www.juntadeandalucia.es/institutodelamujer/']]],
+['Junta de Andalucía: ayudas y trámites',[['Fomento del trabajo autónomo','Líneas de ayuda para autónomos y su estado',J+'empleoempresaytrabajoautonomo/areas/trabajo-autonomo/fomento-trabajo-autonomo.html'],['Andalucía TRADE','Incentivos, financiación e internacionalización','https://www.andaluciatrade.es/financiacion-empresarial/incentivos-para-las-empresas/'],['Catálogo de procedimientos','Buscador de trámites y subvenciones, con filtro por plazo','https://www.juntadeandalucia.es/servicios/sede/tramites/procedimientos.html'],['BOJA','Normativa y convocatorias andaluzas','https://www.juntadeandalucia.es/boja'],['Registro de Artesanía de Andalucía','Inscripción voluntaria y Carta de Artesano o Artesana','https://www.juntadeandalucia.es/servicios/sede/tramites/procedimientos/detalle/1057.html']]]];
+const VI='https://emprendimientodecordoba.com/espacios-e-itinerarios/',viv=(id,n,a,d,p)=>({id,n:'Vivero de empresas '+n,o:P,c:['esp'],z:'Córdoba capital',w:[],d:d+' Forma parte de la Red de Viveros del IMDEEC.',a,t:'641 538 440',m:'hola@emprendimientodecordoba.com',u:VI+p,s:'Plazas por convocatoria, cada una con su plazo'});
+const R=[
+{id:'ae',n:'Andalucía Emprende: red CADE',o:P,c:['ase','tra','esp','men'],z:'Toda la provincia',w:[],d:'Red pública de centros de apoyo a la persona emprendedora: plan de empresa, forma jurídica, tramitación de ayudas y formación. Cede oficinas y naves gratuitas, entre seis meses y tres años según la modalidad.',m:'info@andaluciaemprende.es',u:'https://www.andaluciaemprende.es/servicios/',s:'Servicio permanente y gratuito'},
+cade('cade-co','Córdoba (provincial)','Córdoba capital','Avda. Tenor Pedro Lavirgen, s/n, 14011 Córdoba','957 355 950',C+'cade-cordoba-provincial/','Córdoba, Fernán Núñez, Montemayor y San Sebastián de los Ballesteros','cade.cordoba'),
+{...cade('cade-iaj','Córdoba (Instituto Andaluz de la Juventud)','Córdoba capital','C/ Adarve, 2, 14002 Córdoba','600 160 278',C+'cade-cordoba-iaj/','Córdoba, Fernán Núñez, Montemayor y San Sebastián de los Ballesteros','cade.cordoba'),w:['Jóvenes']},
+cade('cade-rab','Córdoba (Rabanales)','Córdoba capital','Rabanales 21, C/ Astrónoma Cecilia Payne, Edificio Centauro, 2.ª planta, 14014 Córdoba','957 340 115 (ext. 5)',C+'cade-cordoba-rabanales/','Córdoba, Fernán Núñez, Montemayor y San Sebastián de los Ballesteros','cade.cordoba'),
+cade('cade-luc','Lucena','Subbética','C/ Veracruz, 19, bajo, 14900 Lucena','957 746 003',C+'cade-lucena/','Lucena','cade.lucena'),
+cade('cade-cab','Cabra','Subbética','Urb. Maestro Francisco Molina, 3, bajo, 14940 Cabra','957 746 090',C+'cade-cabra/','Cabra','cade.cabra'),
+cade('cade-mon','Montilla','Campiña Sur','Avda. Marqués de la Vega de Armijo, 118, 14550 Montilla','957 112 052',C+'cade-montilla/','Montilla, La Rambla y Montalbán de Córdoba','cade.montilla'),
+cade('cade-pen','Peñarroya-Pueblonuevo','Alto Guadiato','P. I. La Papelera, Ctra. de la Estación, s/n','957 114 025',C+'cade-penarroya-pueblonuevo/','Peñarroya-Pueblonuevo, Belmez, Fuente Obejuna, La Granjuela, Los Blázquez y Valsequillo','cade.penarroya-pueblonuevo'),
+cade('cade-poz','Pozoblanco I','Los Pedroches','C/ Doctor Vicente Pérez, 1, Centro IMPULSA, 14400 Pozoblanco','957 748 409',C+'cade-pozoblanco-virgen-de-luna/','Pozoblanco, Dos Torres, El Guijo, El Viso, Pedroche y Santa Eufemia','cade.pozoblanco'),
+{id:'imdeec',n:'IMDEEC',o:P,c:['ase','esp','men'],z:'Córdoba capital',w:[],d:'Instituto Municipal de Desarrollo Económico y Empleo del Ayuntamiento de Córdoba. Programa de emprendimiento, formación Aula E y Red de Viveros.',a:'Avda. de la Fuensanta, s/n, 14010 Córdoba',t:'957 764 229',u:'https://imdeec.es/'},
+{id:'viv',n:'Red de Viveros de Empresas del IMDEEC',o:P,c:['esp','men'],z:'Córdoba capital',w:[],d:'Espacios para proyectos en distintas fases: Emprende, W (coworking), F (futuro) y A (aterrizaje). Reúne, entre otros, los edificios Baobab, Tecnocórdoba, Las Lonjas y El Granadal, cada uno con su ficha.',t:'641 538 440',m:'hola@emprendimientodecordoba.com',u:'https://emprendimientodecordoba.com/',s:'Plazas por convocatoria, cada una con su plazo'},
+viv('v-bao','Baobab (I y II)','Glorieta de los Países Bálticos, s/n, Polígono Tecnocórdoba, Córdoba','Dos edificios con 9.154 m² construidos. Baobab II acoge un coworking Espacio W.','espacio-w/'),
+viv('v-tec','Tecnocórdoba','C/ Estonia, 1, nave 79, Polígono Tecnocórdoba, Córdoba','Espacios F, para el futuro de tu proyecto, y espacios A, de aterrizaje.','espacio-a/'),
+viv('v-lon','Las Lonjas','Avda. de la Fuensanta, s/n, 14010 Córdoba','Cuatro módulos y tres naves, con 760 m² útiles.','espacio-f/'),
+{id:'v-gra',n:'Edificio El Granadal, Aula 0 del IMDEEC',o:P,c:['esp','men'],z:'Córdoba capital',w:[],d:'Edificio de la Red de Emprendimiento de Córdoba. Acoge el Aula 0, la formación «Enseñar a Emprender».',a:'Avda. Azabache, s/n, esquina C/ Ágata, P. I. El Granadal, Córdoba',t:'957 764 229',u:'https://emprendimientodecordoba.com/espacios-e-itinerarios/aula-cero/'},
+{id:'v-luc',n:'Vivero de empresas de Lucena',o:P,c:['esp'],z:'Subbética',w:[],d:'Vivero municipal del Ayuntamiento de Lucena, con reglamento propio para solicitar espacio y seleccionar proyectos.',a:'Avda. de Extremadura, 4, P. I. Pilar de la Dehesa, 14900 Lucena',t:'957 513 853',m:'vivero.emprende@aytolucena.es',u:'https://lucena.es/emprende-lucena/',s:'Atención de lunes a viernes, de 10:30 a 13:30'},
+{id:'bio',n:'Incubadora Córdoba Biotech',o:P,c:['esp','men'],z:'Córdoba capital',w:['Base tecnológica'],d:'Incubadora de alta tecnología en biomedicina, agroalimentación y medioambiente, impulsada por IMDEEC, Universidad de Córdoba y FIBICO.',a:'Edificio Orión, C/ Astrónoma Cecilia Payne, Rabanales 21',u:'https://cordobabiotech.es/3a-convocatoria-abierta/',s:'Tercera convocatoria abierta'},
+{id:'r21',n:'Rabanales 21, Parque Tecnológico de Córdoba',o:P,c:['esp','red'],z:'Córdoba capital',w:['Base tecnológica'],d:'Oficinas de 25 a 250 m² y espacios comunes para empresas innovadoras, junto al campus universitario.',a:'C/ Astrónoma Cecilia Payne, Edificio Centauro, planta baja',t:'957 340 115',m:'info@ptcordoba.es',u:'https://ptcordoba.es/contacto/'},
+{id:'patio',n:'El Patio, Andalucía Open Future',o:P,c:['esp','men'],z:'Córdoba capital',w:['Base tecnológica'],d:'Aceleradora de Telefónica, Junta de Andalucía e IMDEEC para proyectos digitales con producto mínimo viable lanzado o próximo. Programa de ocho meses, sin ceder participación en la empresa.',a:'Centro de Producción e Iniciativas de Córdoba, C/ Priego de Córdoba, s/n, Córdoba',m:'andalucia@openfuture.org',u:'https://andalucia.openfuture.org/reto/el-patio/',s:'Convocatoria permanente. En 2026 hubo selección en mayo y noviembre',x:'Iniciativa público-privada.'},
+{id:'ipro',n:'Iprodeco, Diputación de Córdoba',o:P,c:['ase','men'],z:'Toda la provincia',w:['Medio rural'],d:'Instituto Provincial de Desarrollo Económico. Apoyo a la creación, el desarrollo y la modernización de empresas, con programas de formación.',a:'Avda. del Mediterráneo, s/n, 14011 Córdoba',t:'957 211 464',m:'info@iprodeco.es',u:'https://iprodeco.es/'},
+{id:'leader',n:'Ayudas LEADER 2023-2027',o:P,c:['ayu'],z:'Toda la provincia',w:['Medio rural'],d:'Subvenciones para proyectos en las siete zonas rurales de la provincia, abiertas a personas físicas y jurídicas, públicas o privadas, cuyas actuaciones encajen en las líneas de su zona. Las tramita el Grupo de Desarrollo Rural de cada comarca.',u:J+'agriculturapescaaguaydesarrollorural/areas/desarrollo-rural/tramitacion-ayudas-dr-2023-2027/paginas/ayudas-leader-intervencion-7119-2-promotores.html',s:'Abierta hasta el 31 de diciembre de 2028',fin:'2028-12-31',x:'El plazo puede interrumpirse en alguna comarca. Consulta primero con tu GDR.'},
+{id:'sepe',n:'Pago único del desempleo, SEPE',o:P,c:['fin','tra'],z:'Toda la provincia',w:['Personas desempleadas'],d:'Permite cobrar de una vez hasta el 100 % de la prestación contributiva pendiente para iniciar tu actividad. Requiere tener al menos tres mensualidades por percibir y no haberlo cobrado en los cuatro años anteriores. No se aplica a los subsidios.',u:'https://www.sepe.es/HomeSepe/autonomos/capitaliza-tu-prestacion.html',x:'Presenta la solicitud antes de iniciar la actividad.'},
+{id:'tp',n:'Cuota reducida para nuevos autónomos',o:P,c:['tra','ayu'],z:'Toda la provincia',w:[],d:'La llamada tarifa plana: 80 € al mes durante los primeros 12 meses. La ley permite solicitar una cuota reducida otros 12 si tus rendimientos netos anuales son inferiores al salario mínimo. Con discapacidad igual o superior al 33 %, o si eres víctima de violencia de género o de terrorismo, los periodos son de 24 y 36 meses.',u:'https://portal.seg-social.gob.es/wps/portal/importass/importass/Colectivos/Trabajo+Autonomo/guia',s:'Se solicita al tramitar el alta',x:'Artículo 38 ter de la Ley 20/2007. Importe para 2027 fijado por el Real Decreto-ley 46/2026.'},
+{id:'circe',n:'CIRCE y Puntos de Atención al Emprendedor',o:P,c:['tra'],z:'Toda la provincia',w:[],d:'Alta de autónomo o constitución de sociedades por internet con un único documento electrónico, por tu cuenta o con ayuda gratuita de un punto PAE. Necesitas Cl@ve o certificado electrónico.',u:'https://paeelectronico.es/es-es/CreaEmpresaPorTiMismo/Paginas/CIRCE.aspx'},
+{id:'cam',n:'Cámara de Comercio de Córdoba',o:P,c:['ase','tra','men'],z:'Toda la provincia',w:['Mujeres'],d:'Punto de Atención al Emprendedor con plan de negocio, forma jurídica y constitución telemática. Programa Emprendedoras para proyectos de mujeres.',a:'C/ Pérez de Castro, 1, 14003 Córdoba',t:'957 296 199',u:'https://camaracordoba.com/punto-de-atencion-al-emprendedor-pae-ok/',x:'Corporación de derecho público.'},
+{id:'ceco',n:'CECO, Confederación de Empresarios',o:V,c:['red'],z:'Toda la provincia',w:[],d:'Representa al empresariado cordobés y organiza formación y encuentros empresariales.',a:'C/ Jardines Virgen de la Estrella, 1, 14006 Córdoba',t:'957 478 443',m:'ceco@ceco-cordoba.es',u:'https://ceco-cordoba.es/conocenos/contacto/'},
+{id:'aje',n:'AJE Córdoba',o:V,c:['red','men'],z:'Toda la provincia',w:['Jóvenes'],d:'Asociación de Jóvenes Empresarios: contactos profesionales y jornadas.',a:'Casa de la Juventud, C/ Campo Madre de Dios, s/n, Córdoba',t:'663 846 081',m:'info@ajecordoba.org',u:'https://ajeandalucia.org/cordoba/contacto/'},
+{id:'fepc',n:'FEPC, Foro de Empresarias y Profesionales',o:V,c:['red'],z:'Toda la provincia',w:['Mujeres'],d:'Red de empresarias y profesionales de Córdoba y provincia.',a:'Avda. Ronda de los Tejares, 21, 3.º 2, 14008 Córdoba',t:'664 637 425',m:'fepc@fepc.es',u:'https://fepc.es/contacto/'},
+{id:'upta',n:'UPTA Andalucía, sede de Córdoba',o:V,c:['red'],z:'Toda la provincia',w:[],d:'Unión de Profesionales y Trabajadores Autónomos.',a:'Avda. de la Agrupación Córdoba, s/n, 2.ª planta, 14007 Córdoba',t:'695 233 555',m:'d.andalucia@upta.es',u:'https://upta.es/contacto-upta/'},
+{id:'fae',n:'FAECTA Córdoba, cooperativas de trabajo',o:V,c:['ase','red'],z:'Toda la provincia',w:['Economía social'],d:'Delegación en Córdoba de la federación andaluza de cooperativas de trabajo. Recurso de referencia si queréis emprender en equipo con esta fórmula.',a:'C/ María Montessori, s/n, Córdoba',t:'957 013 450',m:'cordoba@faecta.coop',u:'https://faecta.coop/faecta-cordoba/',s:'Atención con cita previa'},
+{id:'cruz',n:'Impuls@, Cruz Roja Córdoba',o:V,c:['ase','men'],z:'Toda la provincia',w:['Mujeres','Personas desempleadas','Medio rural'],d:'Orientación y acompañamiento al autoempleo, también para negocios en marcha. En el primer semestre de 2026 contribuyó a abrir once negocios en la provincia.',a:'C/ Cañada Real de Mestas, 2, 14005 Córdoba',t:'957 433 878',u:'https://www2.cruzroja.es/que-hacemos/empleo/impulsa-tu-autoempleo/como-te-podemos-acompa%C3%B1ar',m:'autoempleo.cordoba@cruzroja.es'},
+{id:'cecow',n:'CECOworking',o:V,c:['esp'],z:'Córdoba capital',w:[],d:'Espacio de trabajo compartido de la Confederación de Empresarios, en el centro.',a:'Avda. Gran Capitán, 12, Córdoba',u:'https://cecoworking.com/'},
+{id:'zona',n:'laZona Coworking',o:V,c:['esp'],z:'Córdoba capital',w:[],d:'Oficinas flexibles y salas de reuniones para profesionales independientes y empresas emergentes.',a:'C/ Secretario Carretero, 7, 14004 Córdoba',u:'https://lazona.co/es/about'},
+{id:'sin',n:'Sinergia Work',o:V,c:['esp'],z:'Córdoba capital',w:[],d:'Puestos flexibles y fijos, despachos privados, sala de reuniones y sala de formación en Ciudad Jardín.',a:'C/ Vázquez Aroca, 20, Córdoba',u:'https://sinergiawork.es/sobre-nosotros/'},
+gdr('g-gua','Valle del Alto Guadiato','Alto Guadiato','C/ Maestra, 36, Fuente Obejuna','957 585 265','gdrguadiato@guadiato.com','altoguadiato','Belmez, Los Blázquez, Fuente Obejuna, La Granjuela, Peñarroya-Pueblonuevo y Valsequillo.'),
+gdr('g-cam','Campiña Sur Cordobesa','Campiña Sur','P. I. Llanos de Jarata, C/ Narciso Monturiol, 16-17, 14546 Montilla','957 664 533','administracion@campinasurcordoba.es','campinasur','Sede en Montilla.'),
+gdr('g-gdj','Guadajoz y Campiña Este','Guadajoz y Campiña Este','C/ del Moral, 1, 2.ª planta, Baena','957 691 766','info@adegua.com','guadajoz-campinaeste','Incluye Baena, Castro del Río, Espejo, Nueva Carteya y Valenzuela.'),
+gdr('g-med','Medio Guadalquivir','Medio Guadalquivir','Plaza de los Pósitos, 1, 1.º, 14730 Posadas','957 630 972','info@medioguadalquivir.org','medio-guadalquivir','Entre sus municipios, Palma del Río, Posadas y Pedro Abad.'),
+gdr('g-ped','Los Pedroches (ADROCHES)','Los Pedroches','Ronda de los Pedroches, s/n, 14460 Dos Torres','957 135 014','adroches@adroches.org','los-pedroches','Entre sus municipios, Pozoblanco y Villanueva de Córdoba.'),
+gdr('g-sie','Sierra Morena Cordobesa','Sierra Morena','C/ Retama, 1, 14350 Cerro Muriano (Obejo)','957 350 273','gdr@sierramorena.org','sierramorena',''),
+gdr('g-sub','Subbética Cordobesa','Subbética','C/ Aradillo, 4, 2.ª planta, Cabra','957 529 271','gruposubbetica@gruposubbetica.com','subbetica','Entre sus municipios, Priego de Córdoba, Lucena, Cabra y Rute.'),
+cade('cade-uco','Universidad de Córdoba (UCO)','Córdoba capital','Espacio de Coworking, Campus de Rabanales, N-IV, km 396, 14014 Córdoba','957 212 016',C+'cade-uco/','Córdoba','','Lunes a miércoles. Jueves y viernes, en el 957 353 269'),
+cade('cade-ada','Adamuz','Sierra Morena','Edificio de Usos Múltiples, planta baja, Paseo de la Iglesia, s/n, 14430 Adamuz','957 119 027',C+'cade-adamuz/','Adamuz y Villafranca de Córdoba','cade.adamuz'),
+cade('cade-agu','Aguilar de la Frontera','Campiña Sur','C/ Desamparados, 34, Auditorio Sebastián Valero, 1.ª planta, 14920 Aguilar de la Frontera','671 532 504',C+'cade-aguilar-de-la-frontera/','Aguilar de la Frontera, Monturque y Moriles','cade.aguilardelafrontera'),
+cade('cade-alm','Almodóvar del Río','Medio Guadalquivir','C/ ABC, 7, 14720 Almodóvar del Río','957 748 027',C+'cade-almodovar-del-rio/','Almodóvar del Río','cade.almodovardelrio'),
+cade('cade-ano','Añora','Los Pedroches','C/ Dos Torres, s/n, 14450 Añora','957 748 407',C+'cade-anora/','Añora, Alcaracejos y Villaralto','cade.anora'),
+cade('cade-bae','Baena','Guadajoz y Campiña Este','C/ Mancomunidad del Guadajoz, s/n, P. I. Quiebracostillas II, 14850 Baena','957 747 016',C+'cade-baena/','Baena, Cañete de las Torres, Doña Mencía, Espejo, Fuente-Tójar, Luque, Valenzuela y Zuheros','cade.baena'),
+cade('cade-ben','Benamejí','Subbética','C/ Antonio Martínez Victoria, 7, 1.º, 14910 Benamejí','957 746 076',C+'cade-benameji/','Benamejí, Encinas Reales y Palenciana','cade.benameji'),
+cade('cade-cas','Castro del Río','Guadajoz y Campiña Este','Edificio de Usos Múltiples, Ctra. de Bujalance, s/n, 14840 Castro del Río','957 747 020',C+'cade-castro-del-rio/','Castro del Río','cade.castrodelrio'),
+cade('cade-fue','Fuente Palmera','Medio Guadalquivir','Ayuntamiento, Plaza Real, 1, planta baja, 14120 Fuente Palmera','957 636 003',C+'cade-fuente-palmera/','Fuente Palmera y Fuente Carreteros','cade.fuentepalmera','Presencial jueves y viernes, de 8:00 a 15:00. Lunes, por teléfono'),
+cade('cade-hin','Hinojosa del Duque','Los Pedroches','C/ Romero de Torres, s/n, 14270 Hinojosa del Duque','671 531 775',C+'cade-hinojosa-del-duque/','Hinojosa del Duque, Belalcázar, Fuente la Lancha y Villanueva del Duque','cade.hinojosadelduque'),
+cade('cade-hor','Hornachuelos (punto de información)','Sierra Morena','C/ Castillo, 2, Edificio Emprende, 2.ª planta, 14740 Hornachuelos','671 597 854',C+'cade-palma-del-rio-pi-hornachuelos/','Hornachuelos','cade.palmadelrio'),
+cade('cade-izn','Iznájar','Subbética','C/ Julio Burell, 17, planta alta, 14970 Iznájar','957 746 092',C+'cade-iznajar/','Iznájar','cade.iznajar'),
+cade('cade-car','La Carlota','Medio Guadalquivir','Edificio Pintor Laureano Carmona, Avda. Campo de Fútbol, s/n, 14100 La Carlota','957 108 017',C+'cade-carlota-la/','La Carlota, Guadalcázar y La Victoria','cade.lacarlota'),
+cade('cade-mto','Montoro','Sierra Morena','C/ El Carpio, s/n, 2.ª planta, 14600 Montoro','957 747 529',C+'cade-montoro-sede-carpio/','Montoro, Bujalance, El Carpio, Pedro Abad y Villa del Río','cade.montoro'),
+cade('cade-nue','Nueva Carteya','Guadajoz y Campiña Este','C/ Casas Nuevas, 22, 1.ª planta, 14857 Nueva Carteya','957 747 020',C+'cade-nueva-carteya/','Nueva Carteya','cade.nuevacarteya'),
+cade('cade-pal','Palma del Río','Medio Guadalquivir','Edificio Séneca, Avda. Félix Rodríguez de la Fuente, 14700 Palma del Río','671 531 949',C+'cade-palma-del-rio/','Palma del Río y Hornachuelos','cade.palmadelrio'),
+cade('cade-pos','Posadas','Medio Guadalquivir','C/ Miguel Hernández, s/n, 14730 Posadas','671 597 854',C+'cade-posadas/','Posadas','cade.posadas'),
+cade('cade-po2','Pozoblanco II','Los Pedroches','C/ Puente Genil, s/n, local 8, 14400 Pozoblanco','671 536 740',C+'cade-pozoblanco-puente-genil/','Pozoblanco, Dos Torres, El Guijo, El Viso, Pedroche y Santa Eufemia','cade.pozoblanco'),
+cade('cade-pri','Priego de Córdoba','Subbética','C/ Morales, 27, bajo, 14800 Priego de Córdoba','957 117 016',C+'cade-priego-de-cordoba/','Priego de Córdoba','cade.priegodecordoba'),
+cade('cade-pge','Puente Genil','Campiña Sur','C/ Francisco Jiménez Carmona, nave 20, P. I. Huerto del Francés, 14500 Puente Genil','957 749 010',C+'cade-puente-genil/','Puente Genil','cade.puentegenil'),
+cade('cade-rut','Rute','Subbética','C/ Francisco Salto, 5, 2.º, 14960 Rute','671 532 583',C+'cade-rute/','Rute','cade.rute'),
+cade('cade-san','Santaella','Campiña Sur','C/ Villargallegos, 27, 1.ª planta, 14546 Santaella','957 108 004',C+'cade-santaella/','Santaella y La Guijarrosa','cade.santaella'),
+cade('cade-vil','Villaviciosa de Córdoba','Sierra Morena','Mercado de Abastos, C/ Sevilla, 22, 1.ª planta, 14300 Villaviciosa de Córdoba','957 105 164',C+'cade-villaviciosa-de-cordoba/','Villaviciosa de Córdoba, Espiel, Obejo, Villaharta y Villanueva del Rey','cade.villaviciosadecordoba')
+];
+const hoy=new Date().toLocaleDateString('sv');for(let i=R.length;i--;)if(R[i].fin&&R[i].fin<hoy)R.splice(i,1);
+const K='emprende-cordoba';let S={q:'',own:'',zone:'',who:'',c:[],fav:false},F=[];
+try{F=(JSON.parse(localStorage.getItem(K))||[]).filter(i=>R.some(r=>r.id==i))}catch(e){}
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const txt=r=>nz([r.n,r.o,r.d,r.id.startsWith('cade-')?'':r.a,r.z,r.s,r.x,...r.w,...r.c.map(c=>cats[c])].join(' '));R.forEach(r=>r.k=txt(r));
+const opt=(l,t)=>`<option value="">${t}</option>`+l.map(x=>`<option>${x}</option>`).join('');
+$('zone').innerHTML=opt(zones,'Todas');$('who').innerHTML=opt(whos,'Todos');
+$('steps').innerHTML=steps.map((s,i)=>`<li><button data-s="${i}"><b>${s[0]}</b><span>${s[1]}</span></button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14c6-4 12-4 19-2M15 5l7 7-8 6"/></svg></li>`).join('');
+$('cats').innerHTML=Object.entries(cats).map(([k,v])=>`<button data-c="${k}">${v}</button>`).join('');
+const row=(t,v)=>v?`<div><dt>${t}</dt><dd>${v}</dd></div>`:'';
+// Google Maps: se busca la dirección de la ficha; GM corrige las que no llevan número o necesitan más contexto
+const noMap=['ae','viv'],GM={patio:'Centro de Producción e Iniciativas de Córdoba, Calle Priego de Córdoba, Córdoba','cade-uco':'CADE Universidad de Córdoba, Espacio de Coworking, Campus de Rabanales, N-IV, km 396, 14014 Córdoba','cade-ada':'CADE Adamuz, Edificio de Usos Múltiples, planta baja, Paseo de la Iglesia, s/n, 14430 Adamuz, Córdoba','cade-agu':'CADE Aguilar de la Frontera, Calle Desamparados, 34, Auditorio Sebastián Valero, 1.ª planta, 14920 Aguilar de la Frontera, Córdoba','cade-alm':'CADE Almodóvar del Río, Calle ABC, 7, 14720 Almodóvar del Río, Córdoba','cade-ano':'CADE Añora, Calle Dos Torres, s/n, 14450 Añora, Córdoba','cade-bae':'CADE Baena, Calle Mancomunidad del Guadajoz, s/n, Polígono Industrial Quiebracostillas II, 14850 Baena, Córdoba','cade-ben':'CADE Benamejí, Calle Antonio Martínez Victoria, 7, 1.º, 14910 Benamejí, Córdoba','cade-cas':'CADE Castro del Río, Edificio de Usos Múltiples, Carretera de Bujalance, s/n, 14840 Castro del Río, Córdoba','cade-fue':'CADE Fuente Palmera, Ayuntamiento, Plaza Real, 1, planta baja, 14120 Fuente Palmera, Córdoba','cade-hin':'CADE Hinojosa del Duque, Calle Romero de Torres, s/n, 14270 Hinojosa del Duque, Córdoba','cade-hor':'CADE Hornachuelos, Calle Castillo, 2, Edificio Emprende, 2.ª planta, 14740 Hornachuelos, Córdoba','cade-izn':'CADE Iznájar, Calle Julio Burell, 17, planta alta, 14970 Iznájar, Córdoba','cade-car':'CADE La Carlota, Edificio Pintor Laureano Carmona, Avenida Campo de Fútbol, s/n, 14100 La Carlota, Córdoba','cade-mto':'CADE Montoro, Calle El Carpio, s/n, 2.ª planta, 14600 Montoro, Córdoba','cade-nue':'CADE Nueva Carteya, Calle Casas Nuevas, 22, 1.ª planta, 14857 Nueva Carteya, Córdoba','cade-pal':'CADE Palma del Río, Edificio Séneca, Avenida Félix Rodríguez de la Fuente, 14700 Palma del Río, Córdoba','cade-pos':'CADE Posadas, Calle Miguel Hernández, s/n, 14730 Posadas, Córdoba','cade-po2':'CADE Pozoblanco II, Calle Puente Genil, s/n, local 8, 14400 Pozoblanco, Córdoba','cade-pri':'CADE Priego de Córdoba, Calle Morales, 27, bajo, 14800 Priego de Córdoba, Córdoba','cade-pge':'CADE Puente Genil, Calle Francisco Jiménez Carmona, nave 20, Polígono Industrial Huerto del Francés, 14500 Puente Genil, Córdoba','cade-rut':'CADE Rute, Calle Francisco Salto, 5, 2.º, 14960 Rute, Córdoba','cade-san':'CADE Santaella, Calle Villargallegos, 27, 1.ª planta, 14546 Santaella, Córdoba','cade-vil':'CADE Villaviciosa de Córdoba, Mercado de Abastos, Calle Sevilla, 22, 1.ª planta, 14300 Villaviciosa de Córdoba, Córdoba','cade-co':'CADE Córdoba, Avenida Tenor Pedro Lavirgen, 14011 Córdoba','cade-rab':'Parque Científico Tecnológico Rabanales 21, Córdoba','cade-pen':'CADE Peñarroya-Pueblonuevo, Polígono Industrial La Papelera, Peñarroya-Pueblonuevo, Córdoba',imdeec:'IMDEEC, Avenida de la Fuensanta, 14010 Córdoba','v-bao':'Glorieta de los Países Bálticos, Polígono Tecnocórdoba, Córdoba','v-tec':'Calle Estonia, 1, Polígono Tecnocórdoba, Córdoba','v-lon':'Vivero de empresas Las Lonjas, Avenida de la Fuensanta, 14010 Córdoba','v-gra':'Avenida Azabache esquina Calle Ágata, 14014 Córdoba',bio:'Edificio Orión, Calle Astrónoma Cecilia Payne, Córdoba',r21:'Edificio Centauro, Calle Astrónoma Cecilia Payne, Córdoba',ipro:'Iprodeco, Avenida del Mediterráneo, 14011 Córdoba',aje:'Casa de la Juventud, Calle Campo Madre de Dios, Córdoba','g-ped':'ADROCHES, Ronda de los Pedroches, 14460 Dos Torres, Córdoba','g-cam':'Calle Narciso Monturiol, 16, 14546 Montilla, Córdoba'};
+const maps=r=>{if(!r.a||noMap.includes(r.id))return'';let q=GM[r.id]||r.a.replace(/, (bajo|\d\.[ºª].*?(planta)?)(?=,|$)/g,'').replace(/^C\//,'Calle').replace(/^Avda\./,'Avenida')+(/C[óo]rdoba$/.test(r.a)?'':', Córdoba');return'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', España')};
+const host=u=>new URL(u).hostname.replace(/^www\d?\./,'');
+const AR='<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13c6-2 11-2 17-1M14 6l7 6-6 7"/></svg>';
+const card=r=>`<article><div class="top"><h3>${e(r.n)}</h3><button data-f="${r.id}" aria-pressed="${F.includes(r.id)}" aria-label="${F.includes(r.id)?'Guardado':'Guardar'}: ${e(r.n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>${F.includes(r.id)?'Guardado':'Guardar'}</button></div>
+<div class="tags"><span class="${r.o==P?'pub':'pri'}">${r.o}</span><span>${r.z}</span>${r.c.map(c=>`<span>${cats[c]}</span>`).join('')}</div>
+<p>${e(r.d)}</p>${r.s?`<p class="st"><mark>${e(r.s)}</mark></p>`:''}
+<dl>${row('Dirección',e(r.a))}${row('Teléfono',r.t&&`<a href="tel:+34${r.t.replace(/\(.*/,'').replace(/\D/g,'')}">${e(r.t)}</a>`)}${row('Correo',r.m&&`<a href="mailto:${e(r.m)}">${e(r.m)}</a>`)}${row('Web',`<a href="${e(r.u)}" target="_blank" rel="noopener">${e(host(r.u))}</a>`)}</dl>
+${r.x?`<p class="note">${e(r.x)}</p>`:''}<div class="act"><a class="go" href="${e(r.u)}" target="_blank" rel="noopener">Web oficial${AR}</a>${maps(r)?`<a class="map" href="${e(maps(r))}" target="_blank" rel="noopener" aria-label="Ver en Google Maps: ${e(r.n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Google Maps</a>`:''}<button data-y="${r.id}">Copiar ficha</button></div></article>`;
+// búsqueda tolerante: ignora palabras vacías, plurales y tildes, y entiende sinónimos
+const stop=new Set('a al ante como con cual cuales de del donde el en es esta hay la las lo los me mi mis o para pero por puedo que quiero se ser si sin sobre soy su sus tengo un una unas unos y necesito busco buscar montar abrir poner crear hacer hacerme empezar tener'.split(' '));
+const syn={baobad:['baobab'],baoba:['baobab'],paro:['desempl'],parad:['desempl'],dinero:['financiacion','ayudas','prestam','microcred'],prestam:['prestam','microcred'],credit:['microcred','prestam'],microcredit:['microcred','microcredit'],subvencion:['subvencion','ayudas'],ayud:['ayudas','subvencion'],curs:['curs','formacion'],tall:['formacion'],local:['espacio','oficina','vivero'],oficin:['oficin','despacho','espacio'],nav:['naves'],emprendedor:['emprend'],emprendimient:['emprend'],emprend:['emprend'],empresari:['empresari'],camar:['camara'],pueblo:['rural','comarc'],rural:['rural'],startup:['startup','tecnologica','emergentes'],tecnologi:['tecnologic'],mujer:['mujer','emprendedoras','empresarias'],femenin:['mujer'],joven:['joven','jovenes','juventud'],alta:['alta '],cuota:['cuota'],tarif:['tarifa'],mentor:['mentor'],cade:['cade'],incubador:['incubador','vivero','acelerador'],viver:['viver'],red:['redes','red '],discapacidad:['discapacidad']};
+const stem=w=>{if(w.length>4)w=w.replace(/(es|s)$/,'');if(w.length>5)w=w.replace(/[aoe]$/,'');return w};
+const alts=w=>{const t=stem(w);return syn[w]||syn[t]||[t]};
+const find=(L,q)=>{const ws=nz(q).split(/[^a-z0-9ñ]+/).filter(w=>w.length>1&&!stop.has(w)).map(alts);if(!ws.length)return{L,ex:true};
+ const sc=L.map(r=>{const n=nz(r.n);let hit=0,p=0;for(const a of ws)if(a.some(x=>x.length<4&&!x.includes(' ')?r.k.split(/[^a-z0-9ñ]+/).includes(x):r.k.includes(x))){hit++;p+=a.some(x=>n.includes(x))?3:1}return{r,hit,p}}).filter(x=>x.hit),all=sc.filter(x=>x.hit==ws.length);
+ return{L:(all.length?all:sc).sort((a,b)=>b.hit-a.hit||b.p-a.p).map(x=>x.r),ex:all.length>0}};
+const lk=(t,u)=>`<a href="${e(u)}" target="_blank" rel="noopener">${e(t)}${AR}</a>`,KP='emprende-pasos';let D=[];try{D=JSON.parse(localStorage.getItem(KP))||[]}catch(x){}
+const KEY=/(antes de (?:invertir|alquilar o hacer obras|iniciar la actividad|empezar)|patrimonio|capital mínimo de 1 €|dos personas socias comunes|gastos fijos|pago único|Caduca a los tres meses|modelo 036|60 días de antelación|80 € al mes|declaración responsable|modelo 303|modelo 130|6 de octubre de 202[78])/,sub=x=>e(x).replace(KEY,'<mark>$1</mark>');
+$('it').innerHTML=IT.map(([t,l,o,u,c],i)=>`<li><details><summary><span class="num">${i+1}</span>${e(t)}</summary><div class="body"><ul>${l.map(x=>`<li>${sub(x)}</li>`).join('')}</ul>${o?`<p class="ojo"><b>Atención</b> ${e(o)}</p>`:''}<div class="links">${u.map(x=>lk(...x)).join('')}<button data-k="${c}">Ver recursos: ${cats[c]}${AR}</button></div><label><input type="checkbox" data-p="${i}">Paso terminado</label></div></details>${tip(CP[i],i%4)}</li>`).join('');
+$('gob').innerHTML=GOB.map(([t,l])=>`<h3>${t}</h3><ul>${l.map(([n,d,u])=>`<li><a href="${e(u)}" target="_blank" rel="noopener"><b>${e(n)}</b><span>${e(d)}</span><span class="dom">${e(host(u))}${AR}</span></a></li>`).join('')}</ul>`).join('');
+const prog=()=>{document.querySelectorAll('[data-p]').forEach(x=>{const y=D.includes(+x.dataset.p);x.checked=y;x.closest('details').classList.toggle('done',y);x.closest('details').querySelector('.num').textContent=y?'✓':+x.dataset.p+1});$('prog').textContent=`${D.length} de ${IT.length} pasos terminados`};prog();
+$('it').addEventListener('change',ev=>{const p=+ev.target.dataset.p;D=ev.target.checked?[...D,p]:D.filter(x=>x!=p);try{localStorage.setItem(KP,JSON.stringify(D))}catch(x){}prog()});
+const webs=q=>{const ws=nz(q).split(/[^a-z0-9ñ@]+/).filter(w=>w.length>2&&!stop.has(w));return ws.length?GOB.flatMap(g=>g[1]).filter(w=>ws.every(x=>nz(w[0]).split(/[^a-z0-9ñ@]+/).includes(x))):[]};
+function draw(){
+ const pass=r=>(!S.fav||F.includes(r.id))&&(!S.own||r.o==S.own)&&(!S.zone||r.z==S.zone||r.z=='Toda la provincia')&&(!S.who||r.w.includes(S.who))&&(!S.c.length||S.c.some(c=>r.c.includes(c)));
+ const act=S.fav||S.own||S.zone||S.who||S.c.length;let {L,ex}=find(R.filter(pass),S.q),msg='';
+ if(S.q.trim()&&(!L.length||!ex)&&act){const o=find(R,S.q);if(o.L.length&&(o.ex||!L.length)){L=o.L;ex=o.ex;msg='Con los filtros elegidos no hay coincidencias. Te mostramos los resultados de todo el directorio.'}}
+ if(S.q.trim()&&L.length&&!ex&&!msg)msg='No hay una coincidencia exacta. Estos son los recursos más próximos a tu búsqueda.';
+ if(S.q.trim()&&!L.length){L=R.filter(r=>['ae','ipro','cam','circe'].includes(r.id));msg=`No encontramos «${S.q.trim()}». Estos servicios generales pueden orientarte.`}
+ if(S.zone&&!S.q.trim())L.sort((a,b)=>(b.z==S.zone)-(a.z==S.zone));
+ const gw=webs(S.q);$('web').innerHTML=gw.length?'<b>Webs oficiales:</b> '+gw.map(w=>lk(w[0],w[2])).join(' · '):'';
+ if(gw.length&&msg.startsWith('No encontramos'))msg='Arriba tienes la web oficial. Estos servicios generales también pueden orientarte.';
+ $('msg').textContent=msg;const cj=!S.fav&&!S.q.trim();$('list').innerHTML=L.map((r,i)=>card(r)+(cj&&i<L.length-1?tip(CL[i],i%2):'')).join('');
+ if(!L.length)$('list').innerHTML=`<p class="empty" style="grid-column:1/-1">${S.fav&&!F.length?'Aún no has guardado ningún recurso. Pulsa «Guardar» en una ficha para tenerla aquí.':'No hay recursos con estos criterios. Prueba a quitar algún filtro.'}</p>`;
+ $('n').textContent=L.length==1?'1 recurso':L.length+' recursos';$('live').textContent=S.q.trim()?$('n').textContent+'. Pulsa Buscar para verlos.':'';
+ for(const i of['q','own','zone','who'])if($(i).value!==S[i])$(i).value=S[i];
+ $('fav').setAttribute('aria-pressed',S.fav);$('fav').textContent=`Mis guardados (${F.length})`;
+ document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',S.c.includes(b.dataset.c)));
+ document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',steps[b.dataset.s][2].join()==S.c.join()));
+}
+for(const i of['q','own','zone','who'])$(i).addEventListener('input',()=>{S[i]=$(i).value;draw()});
+$('sf').addEventListener('submit',ev=>{ev.preventDefault();S.q=$('q').value;draw();$('q').blur();$('res').scrollIntoView()});
+document.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.j)$(d.j).scrollIntoView();
+ else if(d.k){S={q:'',own:'',zone:S.zone,who:S.who,c:[d.k],fav:false};draw();$('res').scrollIntoView()}
+ else if(d.c){S.c=S.c.includes(d.c)?S.c.filter(x=>x!=d.c):[...S.c,d.c];draw()}
+ else if(d.s){S={q:'',own:'',zone:S.zone,who:S.who,c:[...steps[d.s][2]],fav:false};draw();$('recursos').scrollIntoView()}
+ else if(d.f){F=F.includes(d.f)?F.filter(x=>x!=d.f):[...F,d.f];try{localStorage.setItem(K,JSON.stringify(F))}catch(e){}draw();document.querySelector(`[data-f="${d.f}"]`)?.focus()}
+ else if(d.y){const r=R.find(x=>x.id==d.y);try{await navigator.clipboard.writeText([r.n,r.d,r.s,r.a,r.t,r.m,r.x,r.u].filter(Boolean).join('\n'));b.textContent='Copiada'}catch(e){b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent='Copiar ficha',1800)}
+ else if(b.id=='fav'){S.fav=!S.fav;draw()}
+ else if(b.id=='clr'){S={q:'',own:'',zone:'',who:'',c:[],fav:false};draw()}
+});
+draw();
+const h=window.claude?.hot;try{h?.snapshot?.(()=>S)}catch(e){}const go=d=>{if(d&&Array.isArray(d.c)){S={...S,...d};draw()}};
+h?.ready?h.ready(go):go(h?.data);
+}</script><script>{
+// instalación como app
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const b=document.getElementById('inst'),a=document.getElementById('ayi'),app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);let ev;
+if(ios&&!app)b.hidden=false;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+addEventListener('appinstalled',()=>{b.hidden=true;a.hidden=true});
+b.addEventListener('click',async()=>{if(ev){ev.prompt();await ev.userChoice;ev=null;b.hidden=true}else{a.textContent='En tu iPhone o iPad, pulsa el botón Compartir del navegador y elige «Añadir a pantalla de inicio».';a.hidden=false}});
+}</script></body></html>
