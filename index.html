@@ -52,7 +52,7 @@ article{color-scheme:light;background:#fbd5e0;color:#2b1523;border:2px solid #f0
 .body{padding:0 16px 18px 62px;display:grid;gap:12px;max-width:80ch}.body ul{margin:0;padding-left:18px;display:grid;gap:6px}.body .ojo{padding:10px 14px;border-radius:8px;background:#fbd5e0;color:#2b1523}
 .links{display:flex;flex-wrap:wrap;gap:8px}.links a,.links button{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}.links button{background:var(--on);color:var(--onink);border-color:var(--on);font-weight:600}
 .body label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}.body input{width:22px;height:22px;accent-color:#c4577e}
-#gob h3{margin:24px 0 10px}#gob ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}#gob li{display:grid}#gob a{display:grid;gap:4px;align-content:start;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none}#gob a b{color:var(--link);text-decoration:underline;text-underline-offset:3px}#gob span{font-size:15px;color:var(--soft)}
+#gob{display:grid;gap:10px;margin-top:24px}#gob details{background:var(--card);border:1px solid var(--line);border-radius:12px}#gob summary{cursor:pointer;min-height:56px;padding:12px 16px;display:flex;align-items:center;gap:12px;list-style:none}#gob summary::-webkit-details-marker{display:none}#gob summary h3{font-size:18px}#gob summary span{margin-left:auto;flex:none;font-size:14px}#gob summary::after{content:"";flex:none;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px)}#gob [open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}#gob details ul{padding:4px 16px 16px}#gob ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}#gob li{display:grid}#gob a{display:grid;gap:4px;align-content:start;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none}#gob a b{color:var(--link);text-decoration:underline;text-underline-offset:3px}#gob span{font-size:15px;color:var(--soft)}
 #gob .dom{color:var(--link);font-size:14px;overflow-wrap:anywhere}
 #web{margin-bottom:14px}#web:empty{display:none}
 @media(max-width:560px){.body{padding-left:16px}}
@@ -102,7 +102,8 @@ footer .ct{margin-top:14px;gap:0;font-size:16px}footer .ct dt{color:#d3b7c6}foot
 #it .cj{margin:28px 0 4px 62px}.list .cj{align-self:center;justify-self:center;width:100%;margin-block:14px}#cjw{margin-top:28px}
 @media(max-width:560px){#it .cj{margin-left:46px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.mas{grid-column:1/-1;text-align:center;padding:8px 0}.mas p{margin:0 0 10px}.mas button{background:var(--on);color:var(--onink);border-color:var(--on);font-weight:600;padding:12px 28px}#list h3:focus{outline:none}</style></head><body>
+.mas{grid-column:1/-1;text-align:center;padding:8px 0}.mas p{margin:0 0 10px}.mas button{background:var(--on);color:var(--onink);border-color:var(--on);font-weight:600;padding:12px 28px}#list h3:focus{outline:none}
+#mas{min-height:56px;padding:12px 28px;border-radius:28px;background:#3c2033;color:#f6ecf0;border:2px solid #f0a6bc;font-size:18px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:10px}#mas svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(max-width:560px){#mas{width:100%}}</style></head><body>
 <header><div class="in"><h1>Tu guía para <span class="tz">emprender el vuelo<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10C60 3 120 3 170 7s80 5 127-2M40 14c70-5 150-5 215-2"/></svg></span></h1>
 <p>Los recursos públicos y privados de Córdoba y su provincia para poner en marcha tu negocio, reunidos en un <span class="rot">solo lugar</span>.</p>
 <nav class="jump" aria-label="Apartados"><button data-j="paso">Paso a paso</button><button data-j="recursos">Buscar recursos</button><button data-j="estado">Webs oficiales</button><button data-j="contacto">Contacto</button><button id="inst" hidden>Instalar en mi móvil</button></nav><p id="ayi" role="status" hidden></p></div></header>
@@ -249,14 +250,14 @@ const find=(L,q)=>{const ws=nz(q).split(/[^a-z0-9ñ]+/).filter(w=>w.length>1&&!s
 const lk=(t,u)=>`<a href="${e(u)}" target="_blank" rel="noopener">${e(t)}${AR}</a>`,KP='emprende-pasos';let D=[];try{D=JSON.parse(localStorage.getItem(KP))||[]}catch(x){}
 const KEY=/(antes de (?:invertir|alquilar o hacer obras|iniciar la actividad|empezar)|patrimonio|capital mínimo de 1 €|dos personas socias comunes|gastos fijos|pago único|Caduca a los tres meses|modelo 036|60 días de antelación|80 € al mes|declaración responsable|modelo 303|modelo 130|6 de octubre de 202[78])/,sub=x=>e(x).replace(KEY,'<mark>$1</mark>');
 $('it').innerHTML=IT.map(([t,l,o,u,c],i)=>`<li><details><summary><span class="num">${i+1}</span>${e(t)}</summary><div class="body"><ul>${l.map(x=>`<li>${sub(x)}</li>`).join('')}</ul>${o?`<p class="ojo"><b>Atención</b> ${e(o)}</p>`:''}<div class="links">${u.map(x=>lk(...x)).join('')}<button data-k="${c}">Ver recursos: ${cats[c]}${AR}</button></div><label><input type="checkbox" data-p="${i}">Paso terminado</label></div></details>${tip(CP[i],i%4)}</li>`).join('');
-$('gob').innerHTML=GOB.map(([t,l])=>`<h3>${t}</h3><ul>${l.map(([n,d,u])=>`<li><a href="${e(u)}" target="_blank" rel="noopener"><b>${e(n)}</b><span>${e(d)}</span><span class="dom">${e(host(u))}${AR}</span></a></li>`).join('')}</ul>`).join('');
+$('gob').innerHTML=GOB.map(([t,l])=>`<details><summary><h3>${t}</h3><span>${l.length} webs</span></summary><ul>${l.map(([n,d,u])=>`<li><a href="${e(u)}" target="_blank" rel="noopener"><b>${e(n)}</b><span>${e(d)}</span><span class="dom">${e(host(u))}${AR}</span></a></li>`).join('')}</ul></details>`).join('');
 const prog=()=>{document.querySelectorAll('[data-p]').forEach(x=>{const y=D.includes(+x.dataset.p);x.checked=y;x.closest('details').classList.toggle('done',y);x.closest('details').querySelector('.num').textContent=y?'✓':+x.dataset.p+1});$('prog').textContent=`${D.length} de ${IT.length} pasos terminados`};prog();
 $('it').addEventListener('change',ev=>{const p=+ev.target.dataset.p;D=ev.target.checked?[...D,p]:D.filter(x=>x!=p);try{localStorage.setItem(KP,JSON.stringify(D))}catch(x){}prog()});
 const webs=q=>{const ws=nz(q).split(/[^a-z0-9ñ@]+/).filter(w=>w.length>2&&!stop.has(w));return ws.length?GOB.flatMap(g=>g[1]).filter(w=>ws.every(x=>nz(w[0]).split(/[^a-z0-9ñ@]+/).includes(x))):[]};
 // la lista se muestra de 10 en 10; al cambiar la búsqueda o los filtros vuelve a empezar
-let M=10,LK='';
+let M=4,LK='';
 function draw(){
- const ky=JSON.stringify(S);if(ky!=LK){M=10;LK=ky}
+ const ky=JSON.stringify(S);if(ky!=LK){M=4;LK=ky}
  const pass=r=>(!S.fav||F.includes(r.id))&&(!S.own||r.o==S.own)&&(!S.zone||r.z==S.zone||r.z=='Toda la provincia')&&(!S.who||r.w.includes(S.who))&&(!S.c.length||S.c.some(c=>r.c.includes(c)));
  const act=S.fav||S.own||S.zone||S.who||S.c.length;let {L,ex}=find(R.filter(pass),S.q),msg='';
  if(S.q.trim()&&(!L.length||!ex)&&act){const o=find(R,S.q);if(o.L.length&&(o.ex||!L.length)){L=o.L;ex=o.ex;msg='Con los filtros elegidos no hay coincidencias. Te mostramos los resultados de todo el directorio.'}}
@@ -265,7 +266,7 @@ function draw(){
  if(S.zone&&!S.q.trim())L.sort((a,b)=>(b.z==S.zone)-(a.z==S.zone));
  const gw=webs(S.q);$('web').innerHTML=gw.length?'<b>Webs oficiales:</b> '+gw.map(w=>lk(w[0],w[2])).join(' · '):'';
  if(gw.length&&msg.startsWith('No encontramos'))msg='Arriba tienes la web oficial. Estos servicios generales también pueden orientarte.';
- $('msg').textContent=msg;const cj=!S.fav&&!S.q.trim();const V=L.slice(0,M),q=L.length-V.length;$('list').innerHTML=V.map((r,i)=>card(r)+(cj&&i<V.length-1?tip(CL[i],i%2):'')).join('')+(q?`<div class="mas"><p>Viendo ${V.length} de ${L.length} recursos</p><button id="mas">Ver ${Math.min(10,q)} más</button></div>`:'');
+ $('msg').textContent=msg;const cj=!S.fav&&!S.q.trim();const V=L.slice(0,M),q=L.length-V.length;$('list').innerHTML=V.map((r,i)=>card(r)+(cj&&i<V.length-1?tip(CL[i],i%2):'')).join('')+(q?`<div class="mas"><p>Viendo ${V.length} de ${L.length} recursos</p><button id="mas">Ver más recursos<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></div>`:'');
  if(!L.length)$('list').innerHTML=`<p class="empty" style="grid-column:1/-1">${S.fav&&!F.length?'Aún no has guardado ningún recurso. Pulsa «Guardar» en una ficha para tenerla aquí.':'No hay recursos con estos criterios. Prueba a quitar algún filtro.'}</p>`;
  $('n').textContent=L.length==1?'1 recurso':L.length+' recursos';$('live').textContent=S.q.trim()?$('n').textContent+'. Pulsa Buscar para verlos.':'';
  for(const i of['q','own','zone','who'])if($(i).value!==S[i])$(i).value=S[i];
